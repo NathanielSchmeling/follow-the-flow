@@ -1,0 +1,9 @@
+.venv/
+data/
+logs/
+*.tar.gz
+__pycache__/
+*.pyc
+*.png
+*.pdf
+*.zip
