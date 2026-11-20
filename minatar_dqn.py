@@ -166,6 +166,7 @@ class Agent:
         self.uage = [torch.zeros(K, mlp.W[l].shape[1], device=dev) for l in range(mlp.n_hidden)]
         self.racc = [0.0] * mlp.n_hidden
         self.unit_resets = 0
+        self.ur_t = torch.zeros((), dtype=torch.long, device=dev)   # unit resets counted on the GPU (batched path)
         self.updates = 0
         self.resets = 0
         self.full_resets = 0
@@ -269,10 +270,15 @@ class Agent:
                 for pt, p in zip(self.qt.parameters(), self.q.parameters()):
                     pt.copy_(p)
 
+    def total_unit_resets(self):
+        return self.unit_resets + int(self.ur_t.item())
+
     @torch.no_grad()
     def reset_units(self, acts):
         """Continual-backprop-style unit replacement on the (sparse) hidden layers, each network on its own."""
         a, mlp = self.a, self.q.mlp
+        if mlp.density >= 1.0 and self.rew is None and not a.cbp_loop:
+            return self.reset_units_batched(acts)
         for l in range(mlp.n_hidden):
             u = acts[l].abs().mean(1) * mlp.W[l + 1].abs().sum(1)          # [K, width]
             self.util[l].mul_(a.decay).add_((1 - a.decay) * u)
@@ -311,6 +317,47 @@ class Agent:
                     self.util[l][k, j] = 0.0
                     self.uage[l][k, j] = 0
                     self.unit_resets += 1
+
+    @torch.no_grad()
+    def reset_units_batched(self, acts):
+        """The same replacement as the loop in reset_units for dense networks (continual backprop), done for all
+        networks and units of a layer at once without waiting on the GPU: in each network, the n lowest-utility units
+        older than 100 updates (fewer if fewer are that old) get new uniform incoming weights in +-1/sqrt(fan-in), zero
+        bias, zero outgoing weights, zeroed Adam moments, zero utility and age. Only the random draws differ from the
+        loop (one draw per layer instead of one per unit)."""
+        a, mlp = self.a, self.q.mlp
+        for l in range(mlp.n_hidden):
+            u = acts[l].abs().mean(1) * mlp.W[l + 1].abs().sum(1)          # [K, width]
+            self.util[l].mul_(a.decay).add_((1 - a.decay) * u)
+            self.uage[l] += 1
+            self.racc[l] += a.unit_reset_rate * u.shape[1]
+            n = min(int(self.racc[l]), u.shape[1])
+            if n == 0:
+                continue
+            self.racc[l] -= int(self.racc[l])
+            W, b, Wn = mlp.W[l], mlp.b[l], mlp.W[l + 1]
+            fan_in = W.shape[2]
+            bound = 1 / math.sqrt(fan_in)
+            mature = self.uage[l] >= 100                                     # [K, width]
+            vals, js = torch.topk(self.util[l].masked_fill(~mature, float("inf")), n, dim=1, largest=False)
+            ok = torch.gather(mature, 1, js)                                 # [K, n]: only mature units are replaced
+            okf = ok.to(W.dtype)
+            kk = self.ar.expand(-1, n)                                       # [K, n]
+            new = (torch.rand(self.K, n, fan_in, device=self.dev, generator=self.g) * 2 - 1) * bound
+            W[kk, js] = torch.where(ok[..., None], new, W[kk, js])
+            b[kk, js] = b[kk, js] * (1 - okf)
+            Wn_cols = Wn.transpose(1, 2)                                     # [K, width, out] view
+            Wn_cols[kk, js] = Wn_cols[kk, js] * (1 - okf)[..., None]
+            for p, cols in ((W, False), (b, False), (Wn, True)):
+                st = self.opt.state.get(p, {})
+                for key in ("exp_avg", "exp_avg_sq"):
+                    if key in st:
+                        t = st[key].transpose(1, 2) if cols else st[key]
+                        keep = (1 - okf)[..., None] if t.dim() == 3 else (1 - okf)
+                        t[kk, js] = t[kk, js] * keep
+            self.util[l][kk, js] = self.util[l][kk, js] * (1 - okf)
+            self.uage[l][kk, js] = self.uage[l][kk, js] * (1 - okf)
+            self.ur_t += ok.sum()
 
     def _zero_adam(self, p, sl):
         st = self.opt.state.get(p, {})
@@ -911,7 +958,7 @@ def run(a):
                         dead=dead[k], density=a.density if agent.rew else 1.0, width=a.width, lr=a.lr,
                         zeta=a.zeta, grow_init=a.grow_init, update_every=a.update_every,
                         redo_tau=a.redo_tau, redo_every=a.redo_every, snp_wd=a.snp_wd, snp_noise=a.snp_noise,
-                        redo_resets=agent.resets, full_resets=agent.full_resets, unit_resets=agent.unit_resets,
+                        redo_resets=agent.resets, full_resets=agent.full_resets, unit_resets=getattr(agent, "total_unit_resets", lambda: agent.unit_resets)(),
                         full_wd=a.full_wd, unit_reset_rate=a.unit_reset_rate, l2init=a.l2init, replay_ratio=a.replay_ratio,
                         reset_every=a.reset_every, conv_reset=a.conv_reset, anchor=a.anchor, anchor_l2=a.anchor_l2,
                         adaptive=a.adaptive, full_reset_every=a.full_reset_every, layer_reset=a.layer_reset, trigger=a.trigger,
@@ -992,6 +1039,7 @@ def parse(argv=None):
     p.add_argument("--grow_init", type=float, default=0.25)
     p.add_argument("--update_every", type=int, default=1000)
     p.add_argument("--maturity", type=int, default=2000)
+    p.add_argument("--cbp_loop", action="store_true", help="dense unit replacement with the original per-unit loop")
     p.add_argument("--flow_signal", default="td")
     p.add_argument("--redo_tau", type=float, default=0.025)
     p.add_argument("--redo_every", type=int, default=1000)
