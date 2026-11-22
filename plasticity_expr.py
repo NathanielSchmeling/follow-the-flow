@@ -141,6 +141,13 @@ class SparseLearner:
         self.sparse_idx = list(range(n_hidden))
         self.mask, self.age, self.gsum, self.asum, self.dsum, self.buf = {}, {}, {}, {}, {}, {}
         dl = layer_densities([tuple(self.lin[l].weight.shape) for l in self.sparse_idx], a.density, a.allocation)
+        if a.first_density > 0:                    # first-layer options (pmnist_screen.py): same total connections
+            n = [self.lin[l].weight.numel() for l in self.sparse_idx]
+            rest = sum(d * k for d, k in zip(dl, n)) - a.first_density * n[0]
+            other = rest / sum(n[1:])
+            if not 0 < other <= 1:
+                sys.exit(f"--first_density {a.first_density} leaves density {other:.3f} for the other layers")
+            dl = [a.first_density] + [other] * (len(n) - 1)
         self.dens = dict(zip(self.sparse_idx, dl))
         for l in self.sparse_idx:
             W = self.lin[l].weight
@@ -286,6 +293,8 @@ class SparseLearner:
             return self.gsum[l] / max(self.nwin, 1)
         a = self.asum[l] / max(self.nwin, 1)
         d = self.dsum[l] / max(self.nwin, 1)
+        if l == 0 and self.a.first_score == "noinput":      # first-layer option: flow without input activity
+            return d[:, None] * W
         return d[:, None] * W * a[None, :]
 
     def correlation(self, l):
@@ -314,7 +323,8 @@ class SparseLearner:
             n_active = active.numel()
 
             # ---- remove (wither): the zeta fraction of mature connections with the lowest score
-            k = min(int(a.zeta * n_active), mature.numel())
+            zeta = a.zeta_first if (l == 0 and a.zeta_first >= 0) else a.zeta    # first-layer option
+            k = min(int(zeta * n_active), mature.numel())
             kill = mature[torch.topk(s[mature], k, largest=False).indices] if k > 0 else mature[:0]
             flatM[kill] = False
             flatW[kill] = 0.0
@@ -528,6 +538,7 @@ def run(a):
         if a.swap_act != "relu" or a.swap_er > 0:
             res.update(NB.settings(a))
     if a.method in SPARSE:
+        res.update(zeta_first=a.zeta_first, first_score=a.first_score, first_density=a.first_density)
         res.update(update_every=a.update_every, zeta=a.zeta, alpha=a.alpha, grow_init=a.grow_init,
                    sparse_l2=a.sparse_l2, sparse_perturb=a.sparse_perturb, unit_reset_rate=a.unit_reset_rate,
                    reset_protect=a.reset_protect,
@@ -574,6 +585,11 @@ def parse(argv=None):
     p.add_argument("--reset_protect", type=int, default=0,
                    help="unit resets: steps a reset unit's connections are protected from withdrawal (0 = --maturity)")
     p.add_argument("--zeta", type=float, default=0.05, help="fixed-budget: fraction replaced per update")
+    p.add_argument("--zeta_first", type=float, default=-1.0, help="turnover of the first layer (-1: same as --zeta)")
+    p.add_argument("--first_score", choices=["flow", "noinput"], default="flow",
+                   help="first layer's score: flow, or flow without the input-activity term")
+    p.add_argument("--first_density", type=float, default=-1.0,
+                   help="density of the first layer; the other sparse layers share the rest of the same budget")
     p.add_argument("--alpha", type=float, default=0.1, help="branching: proposals per update / active")
     p.add_argument("--fuse_quantile", type=float, default=0.5,
                    help="fusion threshold per layer = this quantile of proposals' max correlation at the first update")
