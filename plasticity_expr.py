@@ -74,6 +74,7 @@ from lop.nets.deep_ffnn import DeepFFNN
 from lop.algos.bp import Backprop
 from lop.algos.cbp import ContinualBackprop
 import newbase as NB
+import probe as PR
 
 DENSE = ["bp", "l2", "snp", "cbp", "wreinit", "l2init"] + NB.NEW     # NB.NEW: newbase.py (2026 remedies)
 SPARSE = ["static", "set", "grad-dst", "flow-dst",
@@ -500,6 +501,11 @@ def run(a):
     acc_per_task, dens_per_task, dead_per_task = [], [], []
     t0 = time.time()
     n = X.shape[0]
+    probes = {}
+    if a.probe:                                    # trainability probe on copies (probe.py); main run unchanged
+        cps, ptask = PR.checkpoints(a.tasks), PR.probe_task(X, a.seed, a.benchmark, dev)
+        if -1 in cps:
+            probes[cps[-1]] = PR.run_probe(learner, ptask, a.batch)
     for task in range(a.tasks):
         Xt, Yt = make_task(a, X, Y, rng, dev)
         for ep in range(a.epochs_per_task):
@@ -511,6 +517,8 @@ def run(a):
                 correct += int((out.argmax(1) == Yt[b]).sum())
                 total += b.numel()
         acc_per_task.append(correct / total)
+        if a.probe and task in cps:
+            probes[cps[task]] = PR.run_probe(learner, ptask, a.batch)
         # dead units: hidden units that never activate on 1000 images of this task
         with torch.no_grad():
             _, feats = net.predict(Xt[:1000])
@@ -529,6 +537,10 @@ def run(a):
                lr=a.lr, batch=a.batch, images_per_task=a.images_per_task,
                acc=acc_per_task, dead=dead_per_task, dens=dens_per_task,
                minutes=(time.time() - t0) / 60, device=str(dev))
+    if a.probe:
+        res["probe"] = {f"{k:g}": v[0] for k, v in probes.items()}
+        res["probe_curve"] = {f"{k:g}": v[1] for k, v in probes.items()}
+        res["probe_loss"] = {f"{k:g}": v[2] for k, v in probes.items()}
     if a.method in NB.NEW:
         res.update(NB.settings(a), l2=a.l2)
         if hasattr(learner, "er_log"):
@@ -569,6 +581,7 @@ def parse(argv=None):
     p.add_argument("--decay", type=float, default=0.99)
     p.add_argument("--l2init", type=float, default=1e-3, help="l2init: strength of the pull toward initial weights")
     NB.add_args(p)
+    p.add_argument("--probe", action="store_true", help="trainability probe on copies (probe.py)")
     # sparse / mycorrhizal
     p.add_argument("--density", type=float, default=0.1)
     p.add_argument("--allocation", choices=["uniform", "erk"], default="uniform",
