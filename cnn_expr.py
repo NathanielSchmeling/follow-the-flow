@@ -363,6 +363,8 @@ class SparseConvLearner:
 
     def score(self, l):
         W = self.W[l].weight.abs()
+        if self.a.prune_random:                             # control: withdraw mature connections at random
+            return torch.rand(W.sum((2, 3)).shape if l in self.kern else W.shape, generator=self.g, device=self.dev)
         if l in self.kern:                                  # one score per kernel (input channel -> output channel)
             n = max(self.nwin, 1)
             if self.score_type == "mag":
@@ -591,7 +593,7 @@ def run(a):
         res["probe_curve"] = {f"{k:g}": v[1] for k, v in probes.items()}
         res["probe_loss"] = {f"{k:g}": v[2] for k, v in probes.items()}
     if sparse:
-        res.update(rewire_log=learner.log, zeta=a.zeta, grow_init=a.grow_init, sparse_l2=a.sparse_l2,
+        res.update(prune_random=a.prune_random, rewire_log=learner.log, zeta=a.zeta, grow_init=a.grow_init, sparse_l2=a.sparse_l2,
                    unit_reset_rate=a.unit_reset_rate, reset_protect=a.reset_protect,
                    update_every=a.update_every, maturity=a.maturity)
         if a.swap_act != "relu" or a.swap_er > 0:
@@ -639,6 +641,8 @@ def parse(argv=None):
     p.add_argument("--grow_init", type=float, default=0.25)
     p.add_argument("--sparse_l2", type=float, default=3e-4)
     p.add_argument("--unit_reset_rate", type=float, default=0.0, help="sparse: fraction of units reset per step")
+    p.add_argument("--prune_random", action="store_true",
+                   help="sparse control (review_study.py): withdraw mature connections at random instead of by score")
     p.add_argument("--decay", type=float, default=0.99, help="unit resets: utility running-average decay")
     p.add_argument("--reset_protect", type=int, default=0,
                    help="unit resets: steps a reset unit's new and outgoing connections are protected from withdrawal "

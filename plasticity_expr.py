@@ -288,6 +288,8 @@ class SparseLearner:
     # ---------------------------------------------------------------- scores
     def score(self, l):
         W = self.lin[l].weight.abs()
+        if self.a.prune_random:                             # control: withdraw mature connections at random
+            return torch.rand(W.shape, generator=self.g, device=self.dev)
         if self.score_type == "mag":
             return W
         if self.score_type == "grad":
@@ -550,7 +552,8 @@ def run(a):
         if a.swap_act != "relu" or a.swap_er > 0:
             res.update(NB.settings(a))
     if a.method in SPARSE:
-        res.update(zeta_first=a.zeta_first, first_score=a.first_score, first_density=a.first_density)
+        res.update(zeta_first=a.zeta_first, first_score=a.first_score, first_density=a.first_density,
+                   prune_random=a.prune_random)
         res.update(update_every=a.update_every, zeta=a.zeta, alpha=a.alpha, grow_init=a.grow_init,
                    sparse_l2=a.sparse_l2, sparse_perturb=a.sparse_perturb, unit_reset_rate=a.unit_reset_rate,
                    reset_protect=a.reset_protect,
@@ -595,6 +598,8 @@ def parse(argv=None):
                    help="L2 weight decay for the sparse methods (0 = none, as in all earlier runs)")
     p.add_argument("--sparse_perturb", type=float, default=0.0, help="sparse: noise std added after each step")
     p.add_argument("--unit_reset_rate", type=float, default=0.0, help="sparse: fraction of units reset per step")
+    p.add_argument("--prune_random", action="store_true",
+                   help="sparse control (review_study.py): withdraw mature connections at random instead of by score")
     p.add_argument("--reset_protect", type=int, default=0,
                    help="unit resets: steps a reset unit's connections are protected from withdrawal (0 = --maturity)")
     p.add_argument("--zeta", type=float, default=0.05, help="fixed-budget: fraction replaced per update")

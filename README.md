@@ -15,9 +15,9 @@ The *extended version* adds the Smooth-Leaky activation (Lillo et al., 2026) and
 
 ## Setup
 
-Python 3 with PyTorch (tested with 2.7.1 and 2.8.0, CUDA), NumPy and torchvision; matplotlib for figures.
+Python 3 with PyTorch (tested with 2.7.1 and 2.8.0, CUDA), torchvision, NumPy, SciPy and tqdm; matplotlib for figures.
 
-    pip install torch torchvision numpy matplotlib
+    pip install torch torchvision numpy scipy tqdm matplotlib
     python prepare_mnist.py      # once: data/mnist.pt
     python prepare_cifar.py      # once: data/cifar10.pt
 
