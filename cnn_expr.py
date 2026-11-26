@@ -212,6 +212,8 @@ class SparseConvLearner:
                 W.mul_(m).div_(math.sqrt(self.dens[l]))
             self.mask[l] = m
             self.bound[l] = init_bound(self.W[l], a.init) / math.sqrt(self.dens[l])   # initial weight range
+        # --exact_budget: every layer returns to exactly its initial connection count at each rewiring
+        self.budget = {l: int(self.mask[l].sum()) for l in self.sl}
         self.reset_window()
         self.steps = 0
         self.log = {"pruned": 0, "grown": 0, "units_reset": 0,
@@ -304,7 +306,34 @@ class SparseConvLearner:
         self.steps += 1
         if self.score_type is not None and self.steps % self.a.update_every == 0:
             self.rewire()
+        elif self.score_type is None and self.a.exact_budget and self.steps % self.a.update_every == 0:
+            self.enforce_budget()                  # fixed mask: undo the drift from unit resets at random
         return loss.detach(), (pred if self.sleaky else out.detach())
+
+    @torch.no_grad()
+    def enforce_budget(self):
+        """fixed-mask networks with --exact_budget: withdraw an excess at random among mature connections, or regrow a
+        deficit at random empty positions, so that each layer holds exactly its initial number of connections"""
+        for l in self.sl:
+            if l in self.kern:
+                continue
+            W, M, age = self.W[l].weight, self.mask[l], self.age[l]
+            fM, fW, fA = M.view(-1), W.view(-1), age.view(-1)
+            excess = int(fM.sum()) - self.budget[l]
+            if excess > 0:
+                active = fM.nonzero().squeeze(1)
+                pool = active[fA[active] >= self.a.maturity]
+                if pool.numel() < excess:
+                    pool = active
+                kill = pool[torch.randperm(pool.numel(), generator=self.g, device=self.dev)[:excess]]
+                fM[kill] = False
+                fW[kill] = 0.0
+            elif excess < 0:
+                inactive = (~fM).nonzero().squeeze(1)
+                grow = inactive[torch.randperm(inactive.numel(), generator=self.g, device=self.dev)[:-excess]]
+                fM[grow] = True
+                fW[grow] = (torch.rand(grow.numel(), generator=self.g, device=self.dev) * 2 - 1) * self.bound[l] * self.a.grow_init
+                fA[grow] = 0
 
     @torch.no_grad()
     def reset_units(self, pre):
@@ -360,6 +389,36 @@ class SparseConvLearner:
                 self.uage[l][j] = 0
                 self.reset_at[l][j] = self.steps
             self.log["units_reset"] += js.numel()
+            if a.exact_budget and a.trim_every_step and l in self.sl and l not in self.kern:
+                self.trim_to_budget(l)
+
+    @torch.no_grad()
+    def trim_to_budget(self, l):
+        """--trim_every_step: right after unit resets, put layer l back to exactly its budget. An excess is withdrawn
+        among mature connections -- by the method's own score from the steps gathered since the last rewiring (by |w|
+        if none yet; at random for the fixed mask or --prune_random) -- and a deficit is regrown at random positions.
+        A reset unit's new connections are immature, so they are never withdrawn here."""
+        W, M, age = self.W[l].weight, self.mask[l], self.age[l]
+        fM, fW, fA = M.view(-1), W.view(-1), age.view(-1)
+        excess = int(fM.sum()) - self.budget[l]
+        if excess > 0:
+            active = fM.nonzero().squeeze(1)
+            pool = active[fA[active] >= self.a.maturity]
+            if pool.numel() < excess:
+                pool = active
+            if self.score_type is None or self.a.prune_random:
+                kill = pool[torch.randperm(pool.numel(), generator=self.g, device=self.dev)[:excess]]
+            else:
+                s = (self.score(l) if self.nwin > 0 else W.abs()).reshape(-1)
+                kill = pool[torch.topk(s[pool], excess, largest=False).indices]
+            fM[kill] = False
+            fW[kill] = 0.0
+        elif excess < 0:
+            inactive = (~fM).nonzero().squeeze(1)
+            grow = inactive[torch.randperm(inactive.numel(), generator=self.g, device=self.dev)[:-excess]]
+            fM[grow] = True
+            fW[grow] = (torch.rand(grow.numel(), generator=self.g, device=self.dev) * 2 - 1) * self.bound[l] * self.a.grow_init
+            fA[grow] = 0
 
     def score(self, l):
         W = self.W[l].weight.abs()
@@ -433,8 +492,10 @@ class SparseConvLearner:
             s = self.score(l).reshape(-1)
             active = fM.nonzero().squeeze(1)
             mature = active[fA[active] >= a.maturity]
-            k = min(int(a.zeta * active.numel()), mature.numel())
-            if k == 0:
+            k = int(a.zeta * active.numel())
+            excess = active.numel() - self.budget[l] if a.exact_budget else 0
+            k = min(k + max(0, excess), mature.numel())
+            if k == 0 and excess >= 0:
                 continue
             kill = mature[torch.topk(s[mature], k, largest=False).indices]
             if a.unit_reset_rate > 0:                     # how many withdrawn connections leave a recently reset unit
@@ -448,12 +509,13 @@ class SparseConvLearner:
             fM[kill] = False
             fW[kill] = 0.0
             inactive = (~fM).nonzero().squeeze(1)
-            grow = inactive[torch.randperm(inactive.numel(), generator=self.g, device=self.dev)[:k]]
+            n_grow = (self.budget[l] - int(fM.sum())) if a.exact_budget else k   # exact: back to the initial count
+            grow = inactive[torch.randperm(inactive.numel(), generator=self.g, device=self.dev)[:max(0, n_grow)]]
             fM[grow] = True
-            fW[grow] = (torch.rand(k, generator=self.g, device=self.dev) * 2 - 1) * self.bound[l] * a.grow_init
+            fW[grow] = (torch.rand(grow.numel(), generator=self.g, device=self.dev) * 2 - 1) * self.bound[l] * a.grow_init
             fA[grow] = 0
             self.log["pruned"] += k
-            self.log["grown"] += k
+            self.log["grown"] += grow.numel()
         self.reset_window()
 
     def density(self):
@@ -593,7 +655,9 @@ def run(a):
         res["probe_curve"] = {f"{k:g}": v[1] for k, v in probes.items()}
         res["probe_loss"] = {f"{k:g}": v[2] for k, v in probes.items()}
     if sparse:
-        res.update(prune_random=a.prune_random, rewire_log=learner.log, zeta=a.zeta, grow_init=a.grow_init, sparse_l2=a.sparse_l2,
+        res.update(prune_random=a.prune_random, exact_budget=a.exact_budget, trim_every_step=a.trim_every_step,
+                   live={str(l): int(learner.mask[l].sum()) for l in learner.sl},
+                   budget={str(l): learner.budget[l] for l in learner.sl}, rewire_log=learner.log, zeta=a.zeta, grow_init=a.grow_init, sparse_l2=a.sparse_l2,
                    unit_reset_rate=a.unit_reset_rate, reset_protect=a.reset_protect,
                    update_every=a.update_every, maturity=a.maturity)
         if a.swap_act != "relu" or a.swap_er > 0:
@@ -641,6 +705,12 @@ def parse(argv=None):
     p.add_argument("--grow_init", type=float, default=0.25)
     p.add_argument("--sparse_l2", type=float, default=3e-4)
     p.add_argument("--unit_reset_rate", type=float, default=0.0, help="sparse: fraction of units reset per step")
+    p.add_argument("--trim_every_step", action="store_true",
+                   help="with --exact_budget: restore each layer's budget right after every unit reset, not only at the "
+                        "next rewiring")
+    p.add_argument("--exact_budget", action="store_true",
+                   help="sparse: at every rewiring (fixed mask: every --update_every steps) each layer returns to exactly "
+                        "its initial connection count; without it, unit resets let the count drift")
     p.add_argument("--prune_random", action="store_true",
                    help="sparse control (review_study.py): withdraw mature connections at random instead of by score")
     p.add_argument("--decay", type=float, default=0.99, help="unit resets: utility running-average decay")

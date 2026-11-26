@@ -1,0 +1,25 @@
+{
+ "mlp_pmnist": {
+  "first_density": 0.15,
+  "zeta": 0.1,
+  "unit_reset_rate": 1.6e-05
+ },
+ "mlp_rlmnist": {
+  "first_density": 0.03,
+  "zeta": 0.1,
+  "unit_reset_rate": 0.00048
+ },
+ "mlp_lpcifar": {
+  "first_density": 0.075,
+  "zeta": 0.04,
+  "unit_reset_rate": 5.33e-06
+ },
+ "cnn_lpcifar": {
+  "zeta": 0.05,
+  "unit_reset_rate": 1.78e-06
+ },
+ "cnn_rlcifar": {
+  "zeta": 0.025,
+  "unit_reset_rate": 0.00048
+ }
+}
