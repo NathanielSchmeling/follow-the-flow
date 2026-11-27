@@ -108,6 +108,9 @@ def run(a, w):
         res.update(zeta=a.zeta, grow_init=a.grow_init, sparse_l2=a.sparse_l2, unit_reset_rate=a.unit_reset_rate,
                    density=a.density, update_every=a.update_every, maturity=a.maturity, rewire_log=learner.log)
         res.update(NB.settings(a))
+        res.update(first_density=a.first_density, exact_budget=a.exact_budget, trim_every_step=a.trim_every_step,
+                   live={str(l): int(learner.mask[l].sum()) for l in learner.sparse_idx},
+                   budget={str(l): learner.budget[l] for l in learner.sparse_idx})
     return res
 
 

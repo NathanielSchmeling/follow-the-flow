@@ -42,6 +42,8 @@ then seeds, as stats_extra.py; reported whichever way they come out):
       metric of Lyle et al., secondary). A diverged run counts at chance. Seeds won are also reported.
   BUDGET CHECK: every run of a sparse arm ends exactly at its budget.
 No method is changed on the basis of these seeds.
+ADDED AFTER THE RESULTS WERE SEEN (report only, no new runs): R1b, each version minus the best established dense method
+(budget_study.py's selection, without the 2026 remedies), the comparison of the paper's earlier Table 1.
 
   python exact_confirm_study.py --plan
   python exact_confirm_study.py --lanes 8        # tuning, extensions, evaluation, then the report
@@ -429,6 +431,26 @@ def report():
         per = {f"{a} {b}": diff(a, b, v, "dense:cbp") for a, b in BENCHES}
         if all(per.values()):
             print(f"  {v} minus continual backprop, POOLED {SX.fmt(per)}")
+
+    # R1b, added after the results above were seen (no new runs)
+    print("\nR1b (ADDED AFTER THE RESULTS WERE SEEN; no new runs): each version minus the best ESTABLISHED dense method")
+    print("  (the best of budget_study.py's re-tuned methods, without the 2026 remedies: the comparison of the paper's")
+    print("  earlier Table 1, which reported +14.0 pooled with the drifting budget)")
+    for v in ("ours", "ext"):
+        per = {}
+        for a, b in BENCHES:
+            est = B.best_dense(a, b)
+            d = diff(a, b, v, f"dense:{est}") if est else None
+            if d is not None:
+                per[f"{a} {b}"] = d
+                print(f"  {v:4s} {a} {b:8s} vs {est:7s} {B.fmt(d)}")
+        if len(per) == len(BENCHES):
+            ok, below = works_everywhere(per)
+            above = sum(sig_above(d) for d in per.values())
+            print(f"  {v} POOLED {SX.fmt(per)}")
+            print(f"  {v}: " + ("WORKS EVERYWHERE" if ok else "does not work everywhere")
+                  + f"; significantly better on {above} of {len(per)} benchmarks"
+                  + (f", significantly worse on {', '.join(below)}" if below else ""))
 
     # R2
     print("\nR2: ours minus each ablation (positive = the full method is better)")
