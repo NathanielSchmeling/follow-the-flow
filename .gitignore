@@ -5,5 +5,5 @@ logs/
 __pycache__/
 *.pyc
 *.png
-*.pdf
+curves.pdf
 *.zip
