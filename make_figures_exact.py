@@ -95,7 +95,7 @@ else:
         best = c["best_dense"]
         lines = [("ext", "extended (ours)", ACC, 1.6), ("ours", "ours", ACC2, 1.2),
                  (best, "best of eight dense", "#444444", 1.0), ("dense:cbp", "continual backprop", "#b0b0b0", 1.0),
-                 ("static", "ours without rewiring", "#d9a441", 1.0)]
+                 ("static", "ours without periodic rewiring", "#d9a441", 1.0)]
         for name, lab, col, lw in lines:
             if name in c["arms"]:
                 m = smooth(c["arms"][name]["curve"])
