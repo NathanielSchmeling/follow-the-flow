@@ -85,16 +85,18 @@ def smooth(x, k=10):
     return [st.mean(x[max(0, i - k + 1):i + 1]) for i in range(len(x))]
 
 
-fig, axes = plt.subplots(1, 3, figsize=(TEXT, 2.4))
+fig, axs = plt.subplots(2, 3, figsize=(TEXT, 4.3))
+axes = [axs[0, 0], axs[0, 1], axs[0, 2], axs[1, 0], axs[1, 1]]
+axs[1, 2].axis("off")
 if DATA is None:
     for ax in axes:
         ax.text(0.5, 0.5, "awaiting exact_data.json", ha="center", va="center", transform=ax.transAxes)
 else:
-    for ax, (cell, title) in zip(axes, BENCH[:3]):
+    for ax, (cell, title) in zip(axes, BENCH):
         c = DATA[cell]
         best = c["best_dense"]
         lines = [("ext", "extended (ours)", ACC, 1.6), ("ours", "ours", ACC2, 1.2),
-                 (best, "best of eight dense", "#444444", 1.0), ("dense:cbp", "continual backprop", "#b0b0b0", 1.0),
+                 (best, "best dense compared", "#444444", 1.0), ("dense:cbp", "continual backprop", "#b0b0b0", 1.0),
                  ("static", "ours without periodic rewiring", "#d9a441", 1.0)]
         for name, lab, col, lw in lines:
             if name in c["arms"]:
@@ -102,9 +104,10 @@ else:
                 ax.plot(range(1, len(m) + 1), m, color=col, lw=lw, label=lab)
         ax.set_title(title.replace("\n", " "))
         ax.set_xlabel("task")
-    axes[0].set_ylabel(r"online accuracy (\%)")
+    for ax in (axes[0], axes[3]):
+        ax.set_ylabel(r"online accuracy (\%)")
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, 0.0))
-fig.subplots_adjust(left=0.08, right=0.99, top=0.9, bottom=0.3, wspace=0.28)
+    axs[1, 2].legend(h, l, loc="center", frameon=False)
+fig.subplots_adjust(left=0.08, right=0.99, top=0.94, bottom=0.09, wspace=0.28, hspace=0.55)
 fig.savefig("figures/curves.pdf", backend="pgf")
 print("curves ok")
