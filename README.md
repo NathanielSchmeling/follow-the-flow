@@ -49,16 +49,17 @@ anything. Later studies read the settings selected by earlier ones, so to rerun 
 |---|---|---|
 | Dense baselines, tuned (all eight) | `budget_study.py`, `newbase_study.py` (methods in `newbase.py`) | `budget/`, `newbase/` |
 | Extended version's Smooth-Leaky and effective-rank settings | `swap_study.py`, `er_followup_study.py` | `swap/`, `erfollow/` |
-| Splitting the budget between layers (App. G) | `allocation_screen.py` | `alloc_screen/` |
-| The split on fresh seeds (Sec. 5.3, App. G) | `exact_split_check.py` | `exact_split/` |
-| Joint tuning at the exact budget (Sec. 5.3, Table 3, App. F) | `exact_tuning_study.py` | `exact_tuning/` |
-| Probe, accuracy, ablations, all on fresh seeds 60–64 (Sec. 5.1–5.4, Tables 1, 2, 4, App. B–E) | `exact_confirm_study.py` | `exact_confirm/` |
-| Warm start (Sec. 5.5, App. J) | `warmstart_exact_study.py` (uses `warmstart_expr.py`, `warmstart_study.py`, `warmstart_followup.py`) | `warmstart_exact/` (and the dense tuning runs in `warmstart2/`) |
-| Figures 1–3 | `make_exact_data.py`, then `make_figures_exact.py` | `figures_data/` |
+| Splitting the budget between layers (App. I) | `allocation_screen.py` | `alloc_screen/` |
+| The split on fresh seeds (Sec. 5.4, App. I) | `exact_split_check.py` | `exact_split/` |
+| Where the plasticity comes from: arms without periodic rewiring (Sec. 5.3, App. G) | `exact_rewire_control.py` | `exact_rewire/` |
+| Joint tuning at the exact budget (Sec. 5.4, Table 4, App. H) | `exact_tuning_study.py` | `exact_tuning/` |
+| Probe, accuracy, ablations, all on fresh seeds 60–64 (Sec. 5.1–5.5, App. B–E) | `exact_confirm_study.py` | `exact_confirm/` |
+| Warm start (Sec. 5.5, App. L) | `warmstart_exact_study.py` (uses `warmstart_expr.py`, `warmstart_study.py`, `warmstart_followup.py`) | `warmstart_exact/` (and the dense tuning runs in `warmstart2/`) |
+| Figures 1–3 (Figure 3 in App. F) | `make_exact_data.py`, then `make_figures_exact.py` | `figures_data/` |
 
 Shared pieces: `probe.py` (the trainability probe), `stats_extra.py` (hierarchical bootstrap and sign test).
 
-**The budget correction** (App. K, protocol history): `budget_drift.py` reads the density records of the earlier runs
+**The budget correction** (App. M, protocol history): `budget_drift.py` reads the density records of the earlier runs
 and shows how far their connection count drifted; `budget_pilot.py` is the pilot of the exact budget.
 
 Results are written to one folder per study, logs to `logs/`. Some reports count a crashed or diverged tuning run as
