@@ -1,0 +1,23 @@
+step    5000  return     22.3  dead  0.5%  (0.1 min)
+step   10000  return    390.4  dead  9.1%  (6.4 min)
+step   15000  return    321.6  dead  8.7%  (12.5 min)
+step   20000  return    250.6  dead  9.0%  (18.7 min)
+step   25000  return    437.0  dead  9.0%  (24.9 min)
+step   30000  return    518.7  dead  8.6%  (30.9 min)
+Traceback (most recent call last):
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 340, in <module>
+    r = run(a)
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 289, in run
+    agent.update(B["o"][idx], B["a"][idx], B["r"][idx], B["o2"][idx], B["d"][idx])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 204, in update
+    q1, q2 = self.critic(o, a_)
+             ~~~~~~~~~~~^^^^^^^
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 94, in forward
+    x = torch.cat([o, a], -1)
+KeyboardInterrupt

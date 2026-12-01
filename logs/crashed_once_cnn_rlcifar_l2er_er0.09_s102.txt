@@ -1,0 +1,16 @@
+/workspace/myco/newbase.py:85: UserWarning: torch.linalg.svd: During SVD computation with the selected cusolver driver, batches 0 failed to converge. A more accurate method will be used to compute the SVD as a fallback. Check doc at https://pytorch.org/docs/stable/generated/torch.linalg.svd.html (Triggered internally at /pytorch/aten/src/ATen/native/cuda/linalg/BatchLinearAlgebraLib.cpp:702.)
+  s = torch.linalg.svdvals(H)
+Traceback (most recent call last):
+  File "/workspace/myco/cnn_expr.py", line 625, in <module>
+    r = run(a)
+        ^^^^^^
+  File "/workspace/myco/cnn_expr.py", line 535, in run
+    loss, out = learner.learn(Xt[b], Yt[b])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/myco/newbase.py", line 145, in learn
+    ers = [erank(feats[i].reshape(feats[i].shape[0], -1)) for i in idx]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/myco/newbase.py", line 85, in erank
+    s = torch.linalg.svdvals(H)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+torch._C._LinAlgError: linalg.svd: The algorithm failed to converge because the input matrix is ill-conditioned or has too many repeated singular values (error code: 43).

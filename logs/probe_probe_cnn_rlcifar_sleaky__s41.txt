@@ -1,0 +1,4 @@
+task    0  acc 100.0%  dead  0.0%  (0.1 min)
+task   10  acc 100.0%  dead  0.0%  (0.3 min)
+diverged at task 17; remaining tasks recorded at chance
+{"method": "sleaky", "seed": 41, "minutes": 0.4, "n_params": 21364, "last10pct_acc": 10.0}

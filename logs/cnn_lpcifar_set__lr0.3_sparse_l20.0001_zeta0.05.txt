@@ -1,0 +1,7 @@
+task    0  acc  21.5%  dead  9.1%  (0.0 min)
+task   10  acc  23.5%  dead 22.0%  (0.4 min)
+task   20  acc  29.2%  dead 18.5%  (0.7 min)
+task   30  acc  27.6%  dead 22.6%  (1.0 min)
+task   40  acc  25.7%  dead 24.7%  (1.4 min)
+diverged at task 48; remaining tasks recorded at chance
+{"method": "set", "seed": 100, "minutes": 1.6, "n_params": 21678, "last10pct_acc": 10.0}

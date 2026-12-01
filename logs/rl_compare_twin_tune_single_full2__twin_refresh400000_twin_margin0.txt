@@ -1,0 +1,27 @@
+step        0  visit 1: asterix, breakout, space_invaders
+step    10000  return    0.6    0.6    4.2    3.8    0.4    0.5  dead  1.1%  25 steps/s  (6.6 min)
+step    20000  return    1.8    1.9    9.6    9.9    0.6    0.7  dead  0.5%  20 steps/s  (16.6 min)
+step    30000  return    4.0    4.6   20.0   20.1    0.8    0.7  dead  1.5%  19 steps/s  (26.8 min)
+step    40000  return    6.2    5.8   24.1   24.1    0.5    0.7  dead  1.5%  18 steps/s  (36.8 min)
+step    50000  return    6.1    6.9   25.4   28.1    0.7    0.8  dead  1.1%  18 steps/s  (47.4 min)
+step    60000  return    6.4    6.4   30.4   21.1    0.9    0.8  dead  2.7%  17 steps/s  (57.9 min)
+step    70000  return    7.1    6.7   26.2   25.7    0.6    0.9  dead  2.3%  17 steps/s  (68.6 min)
+step    80000  return    7.0    7.1   27.9   25.7    1.2    1.6  dead  0.7%  17 steps/s  (79.1 min)
+step    90000  return    6.4    5.8   22.1   24.1    2.5    1.8  dead  1.1%  17 steps/s  (89.6 min)
+step   100000  return    6.8    7.0   20.3   23.6    4.1    2.9  dead  1.1%  17 steps/s  (100.5 min)
+step   110000  return    7.6    5.7   25.6   25.9    2.8    2.7  dead  2.2%  16 steps/s  (111.4 min)
+step   120000  return    6.5    7.5   31.9   26.1    8.8    5.2  dead  1.7%  16 steps/s  (122.4 min)
+step   130000  return    6.0    7.0   26.0   24.5    4.9    3.9  dead  1.1%  16 steps/s  (134.0 min)
+step   140000  return    3.7    5.1   23.7   16.5    7.3    3.7  dead  1.6%  16 steps/s  (145.5 min)
+step   150000  return    5.5    5.6   15.8    9.7    6.8    3.4  dead  1.7%  16 steps/s  (157.3 min)
+step   160000  return    8.8    4.7    7.0   15.5    4.2    6.3  dead  1.2%  16 steps/s  (169.1 min)
+step   170000  return    6.6    7.0   21.1   26.2    1.9    7.7  dead  2.7%  16 steps/s  (181.1 min)
+step   180000  return    8.0    4.4   23.9   25.0    1.5    4.2  dead  3.5%  16 steps/s  (193.3 min)
+step   190000  return    6.7    3.9   22.8   25.8    1.5    2.5  dead  2.6%  15 steps/s  (204.8 min)
+step   200000  return    7.5    7.9   29.7   20.6    1.0    2.4  dead  2.3%  15 steps/s  (217.0 min)
+{"method": "full2", "game": "breakout", "seed": 100, "minutes": 217.0, "scores": [7.4]}
+{"method": "full2", "game": "breakout", "seed": 101, "minutes": 217.0, "scores": [5.2]}
+{"method": "full2", "game": "space_invaders", "seed": 100, "minutes": 217.0, "scores": [15.0]}
+{"method": "full2", "game": "space_invaders", "seed": 101, "minutes": 217.0, "scores": [21.5]}
+{"method": "full2", "game": "asterix", "seed": 100, "minutes": 217.0, "scores": [1.8]}
+{"method": "full2", "game": "asterix", "seed": 101, "minutes": 217.0, "scores": [4.0]}

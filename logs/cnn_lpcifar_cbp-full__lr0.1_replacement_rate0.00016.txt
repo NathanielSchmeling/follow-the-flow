@@ -1,0 +1,10 @@
+task    0  acc  26.0%  dead  1.4%  (0.1 min)
+task   10  acc  56.0%  dead  0.0%  (1.2 min)
+task   20  acc  71.9%  dead  0.0%  (2.3 min)
+task   30  acc  75.2%  dead  0.0%  (3.3 min)
+task   40  acc  66.2%  dead  0.6%  (4.4 min)
+task   50  acc  58.8%  dead  0.0%  (5.6 min)
+task   60  acc  54.7%  dead  0.8%  (6.8 min)
+task   70  acc  50.5%  dead  0.0%  (9.1 min)
+diverged at task 76; remaining tasks recorded at chance
+{"method": "cbp", "seed": 100, "minutes": 10.8, "n_params": 178250, "last10pct_acc": 10.0}

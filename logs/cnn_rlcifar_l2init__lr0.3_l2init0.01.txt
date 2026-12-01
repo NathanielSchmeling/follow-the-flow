@@ -1,0 +1,3 @@
+task    0  acc  10.4%  dead  0.0%  (0.0 min)
+diverged at task 0; remaining tasks recorded at chance
+{"method": "l2init", "seed": 100, "minutes": 0.0, "n_params": 21364, "last10pct_acc": 10.0}

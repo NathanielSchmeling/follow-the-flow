@@ -1,0 +1,11 @@
+chunk  1/10    4000 images  train  56.3%  test  30.3%  (0.6 min)
+chunk  2/10    8000 images  train  58.6%  test  40.8%  (1.9 min)
+chunk  3/10   12000 images  train  61.1%  test  43.4%  (3.8 min)
+chunk  4/10   16000 images  train  63.1%  test  46.0%  (6.3 min)
+chunk  5/10   20000 images  train  64.6%  test  46.4%  (9.4 min)
+chunk  6/10   24000 images  train  65.2%  test  48.6%  (12.8 min)
+chunk  7/10   28000 images  train  65.5%  test  49.4%  (16.7 min)
+chunk  8/10   32000 images  train  65.4%  test  50.8%  (21.1 min)
+chunk  9/10   36000 images  train  65.9%  test  49.7%  (26.1 min)
+chunk 10/10   40000 images  train  66.0%  test  51.3%  (31.6 min)
+{"method": "flow-dst", "mode": "warm", "seed": 68, "minutes": 31.6, "final_test": 51.28}

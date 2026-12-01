@@ -1,0 +1,36 @@
+step    5000  return     22.3  dead  0.3%  (0.1 min)
+step   10000  return    299.9  dead  8.8%  (6.4 min)
+step   15000  return    370.0  dead  8.8%  (12.6 min)
+step   20000  return    664.7  dead  8.3%  (18.7 min)
+step   25000  return    718.3  dead  8.9%  (24.9 min)
+step   30000  return   1068.2  dead  8.7%  (31.0 min)
+Traceback (most recent call last):
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 340, in <module>
+    r = run(a)
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 289, in run
+    agent.update(B["o"][idx], B["a"][idx], B["r"][idx], B["o2"][idx], B["d"][idx])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 217, in update
+    p1, p2 = self.critic(o, pa)
+             ~~~~~~~~~~~^^^^^^^
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 95, in forward
+    return self.q1(x).squeeze(-1), self.q2(x).squeeze(-1)
+           ~~~~~~~^^^
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 61, in forward
+    z = fc(x)
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+KeyboardInterrupt

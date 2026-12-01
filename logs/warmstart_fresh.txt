@@ -1,0 +1,13 @@
+chunk  1/10    4000 images  test 40.96 40.70 42.17  train(last epoch)  99.2  98.6  98.1  (0.1 min)
+chunk  2/10    8000 images  test 43.18 44.40 44.63  train(last epoch)  95.1  96.6  97.8  (0.2 min)
+chunk  3/10   12000 images  test 45.98 46.60 44.92  train(last epoch)  97.0  96.6  95.3  (0.4 min)
+chunk  4/10   16000 images  test 47.92 46.31 47.72  train(last epoch)  96.0  96.6  95.1  (0.7 min)
+chunk  5/10   20000 images  test 48.79 47.72 47.99  train(last epoch)  94.4  95.4  94.9  (1.1 min)
+chunk  6/10   24000 images  test 48.30 49.36 49.29  train(last epoch)  95.3  94.0  95.5  (1.5 min)
+chunk  7/10   28000 images  test 48.60 49.65 49.93  train(last epoch)  95.1  94.3  94.1  (2.0 min)
+chunk  8/10   32000 images  test 50.32 50.52 50.86  train(last epoch)  93.1  92.6  94.3  (2.5 min)
+chunk  9/10   36000 images  test 49.36 51.35 51.10  train(last epoch)  92.5  93.3  94.2  (3.1 min)
+chunk 10/10   40000 images  test 51.38 51.43 51.54  train(last epoch)  92.2  92.7  92.6  (3.8 min)
+{"method": "fresh", "seed": 0, "minutes": 3.8, "final_test": 51.38, "total_steps": 51690}
+{"method": "fresh", "seed": 1, "minutes": 3.8, "final_test": 51.43, "total_steps": 51690}
+{"method": "fresh", "seed": 2, "minutes": 3.8, "final_test": 51.54, "total_steps": 51690}

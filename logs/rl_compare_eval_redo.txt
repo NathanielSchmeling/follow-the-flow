@@ -1,0 +1,36 @@
+step        0  visit 1: asterix, breakout, space_invaders
+step    10000  return    0.6    0.7    0.7    0.7    0.8    3.6    4.0    3.7    3.9    3.7    0.6    0.5    0.5    0.5    0.5  dead  0.2%  47 steps/s  (3.6 min)
+step    20000  return    1.9    1.9    2.0    1.9    1.9    9.2    7.9    9.7    7.7    7.9    0.6    0.6    0.5    0.4    0.4  dead  0.3%  32 steps/s  (10.3 min)
+step    30000  return    4.1    4.6    4.3    4.5    5.1   14.5   14.8   14.5   15.4   14.3    0.5    0.6    0.6    0.5    0.6  dead  0.5%  29 steps/s  (17.0 min)
+step    40000  return    6.0    5.8    6.2    4.9    7.4   18.6   15.4   15.6   14.8   13.1    0.5    0.7    0.5    0.4    0.6  dead  0.3%  28 steps/s  (23.7 min)
+step    50000  return    8.4    7.4   10.9    6.0    8.6   16.4   16.9   16.4   19.9   15.3    0.6    0.5    0.6    0.6    0.7  dead  0.4%  27 steps/s  (30.5 min)
+step    60000  return    7.6    6.4    9.2    6.8    8.5   15.9   14.9   18.3   17.6   15.6    0.4    0.6    0.5    0.5    0.5  dead  0.4%  27 steps/s  (37.3 min)
+step    70000  return    9.3    6.2    8.7    5.8    9.5   17.5   14.7   14.2   16.2   13.8    0.6    0.5    0.6    0.5    0.7  dead  0.4%  26 steps/s  (44.2 min)
+step    80000  return    9.0    9.0    9.3    8.0   10.3   12.4   15.7   16.9   15.2   16.1    0.5    0.5    0.7    0.8    0.5  dead  0.3%  26 steps/s  (51.3 min)
+step    90000  return    8.5    9.9   10.7    7.8    8.6   13.4   14.2   15.8   18.0   15.1    0.4    0.5    0.5    0.5    0.6  dead  0.3%  26 steps/s  (58.3 min)
+step   100000  return   10.9    8.1   10.8    8.2    9.9   15.2   14.7   14.3   15.3   14.2    0.5    0.6    0.6    0.6    0.7  dead  0.4%  26 steps/s  (65.2 min)
+step   110000  return   12.2    9.8   11.1    8.4   10.6   15.9   15.5   13.7   12.0   14.8    0.5    0.6    0.6    0.6    0.6  dead  0.2%  25 steps/s  (72.2 min)
+step   120000  return   12.0   10.9   10.0    8.6   10.8   14.8   13.8   14.4   15.2   14.3    0.5    0.5    0.6    0.5    0.7  dead  0.2%  25 steps/s  (79.2 min)
+step   130000  return   11.8   11.4   10.4    8.6   10.3   14.7   10.8   13.1   14.6   12.6    0.6    0.6    0.5    0.5    0.5  dead  0.3%  25 steps/s  (86.3 min)
+step   140000  return   10.6    9.6   10.7    8.8   11.5   14.3    8.5   12.6   10.8   12.3    0.6    0.6    0.6    0.5    0.6  dead  0.3%  25 steps/s  (93.3 min)
+step   150000  return   10.5   12.2   11.9   10.7   12.1   12.9    7.1   12.0    5.2    9.3    0.5    0.6    0.5    0.5    0.6  dead  0.2%  25 steps/s  (100.3 min)
+step   160000  return   11.7   10.3   12.3    9.3    8.1   13.7    6.0   12.7    4.8    8.2    0.6    0.5    0.5    0.5    0.4  dead  0.1%  25 steps/s  (107.3 min)
+step   170000  return   13.8   10.9   11.9   10.8    9.5   11.6    6.9   13.0    6.3    9.0    0.5    0.5    0.5    0.7    0.5  dead  0.1%  25 steps/s  (114.3 min)
+step   180000  return   12.4    8.6   10.8    9.5    8.5   10.7   10.0   14.8    8.6    8.2    0.6    0.7    0.4    0.6    0.5  dead  0.1%  25 steps/s  (121.3 min)
+step   190000  return   11.6   11.2   12.5    9.6    7.9   12.5   11.7   14.1    9.9    8.8    0.5    0.5    0.5    0.6    0.4  dead  0.0%  25 steps/s  (127.7 min)
+step   200000  return    9.4   10.5   12.3    9.3    6.8   13.3   11.9   12.8   11.2    8.6    0.5    0.6    0.6    0.6    0.4  dead  0.1%  25 steps/s  (132.7 min)
+{"method": "redo", "game": "breakout", "seed": 0, "minutes": 132.7, "scores": [11.6]}
+{"method": "redo", "game": "breakout", "seed": 1, "minutes": 132.7, "scores": [10.2]}
+{"method": "redo", "game": "breakout", "seed": 2, "minutes": 132.7, "scores": [11.9]}
+{"method": "redo", "game": "breakout", "seed": 3, "minutes": 132.7, "scores": [9.7]}
+{"method": "redo", "game": "breakout", "seed": 4, "minutes": 132.7, "scores": [8.1]}
+{"method": "redo", "game": "space_invaders", "seed": 0, "minutes": 132.7, "scores": [12.2]}
+{"method": "redo", "game": "space_invaders", "seed": 1, "minutes": 132.7, "scores": [8.3]}
+{"method": "redo", "game": "space_invaders", "seed": 2, "minutes": 132.7, "scores": [13.5]}
+{"method": "redo", "game": "space_invaders", "seed": 3, "minutes": 132.7, "scores": [7.1]}
+{"method": "redo", "game": "space_invaders", "seed": 4, "minutes": 132.7, "scores": [8.5]}
+{"method": "redo", "game": "asterix", "seed": 0, "minutes": 132.7, "scores": [0.5]}
+{"method": "redo", "game": "asterix", "seed": 1, "minutes": 132.7, "scores": [0.6]}
+{"method": "redo", "game": "asterix", "seed": 2, "minutes": 132.7, "scores": [0.5]}
+{"method": "redo", "game": "asterix", "seed": 3, "minutes": 132.7, "scores": [0.6]}
+{"method": "redo", "game": "asterix", "seed": 4, "minutes": 132.7, "scores": [0.4]}

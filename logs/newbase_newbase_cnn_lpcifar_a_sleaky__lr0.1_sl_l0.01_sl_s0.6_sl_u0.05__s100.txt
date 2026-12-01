@@ -1,0 +1,9 @@
+task    0  acc  32.9%  dead  0.0%  (0.0 min)
+task   10  acc  56.4%  dead  0.0%  (0.3 min)
+task   20  acc  63.9%  dead  0.0%  (0.6 min)
+task   30  acc  63.5%  dead  0.0%  (0.9 min)
+task   40  acc  64.5%  dead  0.0%  (1.2 min)
+task   50  acc  59.3%  dead  0.0%  (1.5 min)
+task   60  acc  65.8%  dead  0.0%  (1.7 min)
+diverged at task 69; remaining tasks recorded at chance
+{"method": "sleaky", "seed": 100, "minutes": 1.9, "n_params": 21364, "last10pct_acc": 10.0}

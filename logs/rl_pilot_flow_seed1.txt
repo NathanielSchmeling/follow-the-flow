@@ -1,0 +1,29 @@
+step    5000  return     22.3  dead  3.7%  (0.2 min)
+step   10000  return   1045.2  dead  5.5%  (7.1 min)
+Traceback (most recent call last):
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 340, in <module>
+    r = run(a)
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 289, in run
+    agent.update(B["o"][idx], B["a"][idx], B["r"][idx], B["o2"][idx], B["d"][idx])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ghostofanego/fantastic_weights_flow/myco/rl_sac.py", line 221, in update
+    self.actor_opt.step()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/optim/optimizer.py", line 549, in wrapper
+    out = func(*args, **kwargs)
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/optim/optimizer.py", line 79, in _use_grad
+    ret = func(*args, **kwargs)
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/optim/adam.py", line 248, in step
+    adam(
+    ~~~~^
+        params_with_grad,
+        ^^^^^^^^^^^^^^^^^
+    ...<19 lines>...
+        decoupled_weight_decay=group["decoupled_weight_decay"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/ghostofanego/fantastic_weights_flow/.venv/lib/python3.14/site-packages/torch/optim/optimizer.py", line 140, in maybe_fallback
+    @functools.wraps(func)
+    
+KeyboardInterrupt

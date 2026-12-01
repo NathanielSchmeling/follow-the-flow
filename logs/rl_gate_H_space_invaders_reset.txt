@@ -1,0 +1,22 @@
+step        0  visit 1: space_invaders
+step    10000  space_invaders  return    4.4    3.9    4.1  dead 18.0%  (4.8 min)
+step    20000  space_invaders  return    8.5   10.3   10.2  dead 17.1%  (13.4 min)
+step    30000  space_invaders  return   14.5   14.8   13.6  dead 16.3%  (21.9 min)
+step    40000  space_invaders  return   16.3   14.8   16.7  dead 14.4%  (30.4 min)
+step    50000  space_invaders  return   15.0   16.2   15.5  dead 12.2%  (38.9 min)
+step    60000  space_invaders  return    9.0    9.3    9.7  dead 25.5%  (47.4 min)
+step    70000  space_invaders  return   20.8   26.3   21.0  dead 23.5%  (56.0 min)
+step    80000  space_invaders  return   23.5   23.9   21.7  dead 21.4%  (64.6 min)
+step    90000  space_invaders  return   25.8   24.5   24.2  dead 18.3%  (73.0 min)
+step   100000  space_invaders  return   24.0   26.4   25.7  dead 16.7%  (81.6 min)
+step   110000  space_invaders  return   10.9   10.5    9.5  dead 26.5%  (90.1 min)
+step   120000  space_invaders  return   22.1   17.5   17.5  dead 24.7%  (98.7 min)
+step   130000  space_invaders  return   28.5   27.1   30.2  dead 22.6%  (107.3 min)
+Traceback (most recent call last):
+  File "/home/ghostofanego/fantastic_weights_flow/myco/minatar_dqn.py", line 290, in <module>
+    for r in run(a):
+             ~~~^^^
+  File "/home/ghostofanego/fantastic_weights_flow/myco/minatar_dqn.py", line 207, in run
+    buf[key][:, ptr] = torch.as_tensor(val, dtype=buf[key].dtype, device=dev)
+                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

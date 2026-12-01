@@ -1,0 +1,11 @@
+chunk  1/10    4000 images  train  41.4%  test  31.8%  (0.1 min)
+chunk  2/10    8000 images  train  44.2%  test  36.1%  (0.2 min)
+chunk  3/10   12000 images  train  44.6%  test  37.9%  (0.6 min)
+chunk  4/10   16000 images  train  45.3%  test  37.6%  (1.0 min)
+chunk  5/10   20000 images  train  45.8%  test  39.2%  (1.5 min)
+chunk  6/10   24000 images  train  45.8%  test  41.4%  (2.2 min)
+chunk  7/10   28000 images  train  45.9%  test  38.5%  (3.0 min)
+chunk  8/10   32000 images  train  45.6%  test  42.3%  (3.8 min)
+chunk  9/10   36000 images  train  45.5%  test  41.7%  (4.8 min)
+chunk 10/10   40000 images  train  45.6%  test  41.8%  (5.9 min)
+{"method": "l2", "mode": "warm", "seed": 101, "minutes": 5.9, "final_test": 41.76}

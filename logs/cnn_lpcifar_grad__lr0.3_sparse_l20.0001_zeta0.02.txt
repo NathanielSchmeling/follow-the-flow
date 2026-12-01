@@ -1,0 +1,5 @@
+task    0  acc  20.6%  dead  9.9%  (0.0 min)
+task   10  acc  32.6%  dead 13.9%  (0.5 min)
+task   20  acc  35.0%  dead 12.5%  (0.9 min)
+diverged at task 27; remaining tasks recorded at chance
+{"method": "grad-dst", "seed": 100, "minutes": 1.2, "n_params": 21678, "last10pct_acc": 10.0}

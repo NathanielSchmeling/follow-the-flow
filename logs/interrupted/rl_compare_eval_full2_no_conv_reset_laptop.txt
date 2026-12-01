@@ -1,0 +1,11 @@
+step        0  visit 1: asterix, breakout, space_invaders
+step    10000  return    0.7    0.7    0.6    0.7    0.7    3.4    4.1    3.7    4.1    4.0    0.5    0.4    0.5    0.4    0.5  dead  0.2%  23 steps/s  (7.2 min)
+step    20000  return    2.0    1.9    1.9    1.9    1.9   11.1   10.3   11.3   10.1   10.2    0.4    0.5    0.6    0.6    0.4  dead  0.7%  15 steps/s  (21.7 min)
+Traceback (most recent call last):
+  File "/home/ghostofanego/fantastic_weights_flow/myco/minatar_dqn.py", line 642, in <module>
+    for r in run(a):
+             ~~~^^^
+  File "/home/ghostofanego/fantastic_weights_flow/myco/minatar_dqn.py", line 485, in run
+    act = agent.act(torch.as_tensor(cur, device=dev), eps).cpu().numpy()
+                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,10 @@
+step        0  visit 1: asterix, breakout, space_invaders
+step    10000  return    0.7    0.8    0.7    0.7    0.7    3.5    4.0    3.9    4.3    3.7    0.5    0.5    0.6    0.5    0.6  dead  0.2%  23 steps/s  (7.2 min)
+step    20000  return    1.8    1.9    1.8    2.0    2.0   11.9    9.2    9.7   10.2    9.7    0.5    0.4    0.7    0.5    0.6  dead  0.5%  15 steps/s  (21.6 min)
+Traceback (most recent call last):
+  File "/home/ghostofanego/fantastic_weights_flow/myco/minatar_dqn.py", line 642, in <module>
+    for r in run(a):
+             ~~~^^^
+  File "/home/ghostofanego/fantastic_weights_flow/myco/minatar_dqn.py", line 504, in run
+    idx = torch.randint(0, size, (K, a.batch), device=dev, generator=agent.g)
+KeyboardInterrupt
