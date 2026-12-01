@@ -1,0 +1,20 @@
+TITLE
+Follow the Flow: How the Wood Wide Web's Fungal Rewiring Keeps Sparse Neural Networks Plastic
+
+AUTHORS
+Nathaniel Schmeling
+
+ABSTRACT (1278 characters; arXiv limit 1920)
+Neural networks trained on a long stream of tasks gradually lose the ability to learn new ones. Established remedies act on weight values or on whole units; we add the level of connections, with a rule inspired by how fungal networks forage: keep a sparse network, continually withdraw the connections that carry the least flow (input activity x weight x output gradient), and regrow as many at random. Combined with L2 and unit resets, at an exactly fixed number of weights matched by every dense baseline (not in units or compute), a version that also uses a smooth activation and an effective-rank step is more trainable at the end of training, by a trainability probe, than every tuned dense method we compared on all five benchmarks: 23 of 23 comparisons on fresh seeds, all surviving a Holm correction. A decomposition shows that the wide sparse network with L2 and resets, without any flow-based mechanism, already wins 14 of them, and that flow rewiring acts mainly on learning each new task, raising accuracy by 7.9 points pooled with everything else fixed. The method beats the best individually tuned established remedy (+14.5 points pooled), but not the best dense method compared on every benchmark: it wins two, ties two and trails by 0.3 points on permuted MNIST.
+
+COMMENTS
+23 pages, 3 figures. Code and results: https://github.com/NathanielSchmeling/follow-the-flow
+
+PRIMARY CATEGORY
+cs.LG (Machine Learning)
+
+CROSS-LISTS
+cs.NE (Neural and Evolutionary Computing); stat.ML (Machine Learning)
+
+MSC / ACM CLASS, JOURNAL-REF, DOI
+leave empty
